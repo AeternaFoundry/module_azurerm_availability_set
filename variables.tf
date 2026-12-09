@@ -11,6 +11,11 @@ Optional:
     - platform_update_domain_count
     - proximity_placement_group_id
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +27,12 @@ EOT
     platform_update_domain_count = optional(number)
     proximity_placement_group_id = optional(string)
     tags                         = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
